@@ -1,0 +1,15 @@
+###############################################################
+# Runtime-only image: serve a pre-built CyberChef-Rosebud.
+#
+# Unlike the upstream multi-stage Dockerfile (which builds the
+# app inside the image and needs ~4GB RAM), this just packages
+# the static build produced locally by deploy.sh into nginx.
+# Keeps the memory-hungry webpack build off the deploy server.
+###############################################################
+FROM nginxinc/nginx-unprivileged:stable-alpine
+
+# `html/` is the rsynced contents of build/prod (see deploy.sh).
+COPY html /usr/share/nginx/html/
+
+# nginx-unprivileged listens on 8080.
+EXPOSE 8080
