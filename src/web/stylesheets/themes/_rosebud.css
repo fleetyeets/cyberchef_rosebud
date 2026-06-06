@@ -1,0 +1,182 @@
+/**
+ * Rosebud theme definitions
+ *
+ * A warm pastel theme (Catppuccin-Latte-inspired token naming) shared with
+ * the other Rosebud-themed projects. Light, soft and cosy.
+ *
+ * This is also CyberChef-Rosebud's default theme, so its values are attached
+ * to the bare `:root` selector as well as `:root.rosebud`.
+ *
+ * @license Apache-2.0
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap');
+
+:root,
+:root.rosebud {
+    /* ── Rosebud palette ─────────────────────────────────────── */
+    --rb-bg:         #fdf6ee;
+    --rb-surface0:   #f5ead9;
+    --rb-surface1:   #ecdcc6;
+    --rb-surface2:   #e0ccb3;
+    --rb-overlay:    #d4bda0;
+
+    --rb-text:       #4a3728;
+    --rb-subtext1:   #7a5f4d;
+    --rb-subtext0:   #9e8070;
+
+    --rb-rose:       #e8a0b0;
+    --rb-rose-dark:  #c4687c;
+    --rb-flamingo:   #edb49a;
+    --rb-peach:      #f0c98a;
+    --rb-peach-dark: #c8933a;
+    --rb-yellow:     #e8de9a;
+    --rb-green:      #a8d8b0;
+    --rb-green-dark: #5a9e68;
+    --rb-teal:       #96cfc8;
+    --rb-sky:        #a8c8e8;
+    --rb-lavender:   #c0b0e0;
+    --rb-mauve:      #d0a8d0;
+    --rb-mauve-dark: #7a4a8a;
+    --rb-pink:       #e8b0c8;
+
+    --rb-font-display: 'Pacifico', cursive;
+    --rb-font-body:    'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, sans-serif;
+
+
+    /* ── Fonts ───────────────────────────────────────────────── */
+    --primary-font-family: var(--rb-font-body);
+    --primary-font-colour: var(--rb-text);
+    --primary-font-size: 14px;
+    --primary-line-height: 20px;
+
+    --fixed-width-font-family: "Nunito Mono", SFMono-Regular, Menlo, Monaco,
+        Consolas, "Liberation Mono", "Courier New", monospace;
+    --fixed-width-font-colour: inherit;
+    --fixed-width-font-size: inherit;
+
+    --subtext-font-colour: var(--rb-subtext0);
+    --subtext-font-size: 13px;
+
+    --primary-background-colour: var(--rb-bg);
+    --secondary-background-colour: var(--rb-surface0);
+
+    --primary-border-colour: var(--rb-surface2);
+    --secondary-border-colour: var(--rb-surface1);
+
+    --title-colour: var(--rb-mauve-dark);
+    --title-weight: 700;
+    --title-size: 16px;
+    --title-background-colour: var(--rb-surface0);
+
+    --banner-font-colour: var(--rb-green-dark);
+    --banner-bg-colour: #e4f1da;
+    --banner-url-colour: var(--rb-mauve-dark);
+
+    --category-list-font-colour: var(--rb-mauve-dark);
+
+    --loader-background-colour: var(--rb-surface1);
+    --loader-outer-colour: var(--rb-mauve);
+    --loader-middle-colour: var(--rb-rose);
+    --loader-inner-colour: var(--rb-peach);
+
+
+    /* Operation colours */
+    --op-list-operation-font-colour: var(--rb-text);
+    --op-list-operation-bg-colour: #e3eef7;
+    --op-list-operation-border-colour: #cfe0ef;
+
+    --rec-list-operation-font-colour: var(--rb-text);
+    --rec-list-operation-bg-colour: #e1f0e2;
+    --rec-list-operation-border-colour: #c8e4ba;
+
+    --selected-operation-font-color: var(--rb-text);
+    --selected-operation-bg-colour: #f7eecb;
+    --selected-operation-border-colour: var(--rb-yellow);
+
+    --breakpoint-font-colour: var(--rb-rose-dark);
+    --breakpoint-bg-colour: #f7dee2;
+    --breakpoint-border-colour: #efc6cd;
+
+    --disabled-font-colour: var(--rb-subtext0);
+    --disabled-bg-colour: var(--rb-surface1);
+    --disabled-border-colour: var(--rb-surface2);
+
+    --fc-operation-font-colour: var(--rb-green-dark);
+    --fc-operation-bg-colour: #cfe8c6;
+    --fc-operation-border-colour: #b6dba2;
+
+    --fc-breakpoint-operation-font-colour: var(--rb-rose-dark);
+    --fc-breakpoint-operation-bg-colour: #f0c6cb;
+    --fc-breakpoint-operation-border-colour: #e7aeb5;
+
+
+    /* Operation arguments */
+    --op-title-font-weight: 700;
+    --arg-font-colour: var(--rb-text);
+    --arg-background: var(--rb-bg);
+    --arg-border-colour: var(--rb-surface2);
+    --arg-disabled-background: var(--rb-surface1);
+    --arg-label-colour: var(--rb-green-dark);
+
+
+    /* Operation buttons */
+    --disable-icon-colour: var(--rb-subtext0);
+    --disable-icon-selected-colour: var(--rb-rose-dark);
+    --breakpoint-icon-colour: var(--rb-subtext0);
+    --breakpoint-icon-selected-colour: var(--rb-rose-dark);
+
+
+    /* Buttons */
+    --btn-default-font-colour: var(--rb-text);
+    --btn-default-bg-colour: var(--rb-surface0);
+    --btn-default-border-colour: var(--rb-surface2);
+
+    --btn-default-hover-font-colour: var(--rb-text);
+    --btn-default-hover-bg-colour: var(--rb-surface1);
+    --btn-default-hover-border-colour: var(--rb-overlay);
+
+    --btn-success-font-colour: var(--rb-text);
+    --btn-success-bg-colour: var(--rb-green);
+    --btn-success-border-colour: #98cea1;
+
+    --btn-success-hover-font-colour: var(--rb-text);
+    --btn-success-hover-bg-colour: #97cea0;
+    --btn-success-hover-border-colour: var(--rb-green-dark);
+
+
+    /* Highlighter colours */
+    --hl1: #f0c98a99;
+    --hl2: #a8c8e899;
+    --hl3: #e8a0b099;
+    --hl4: #e8de9a99;
+    --hl5: #a8d8b099;
+
+
+    /* Scrollbar */
+    --scrollbar-track: var(--rb-bg);
+    --scrollbar-thumb: var(--rb-surface2);
+    --scrollbar-hover: var(--rb-overlay);
+
+
+    /* Misc. */
+    --drop-file-border-colour: var(--rb-mauve);
+    --table-border-colour: var(--rb-surface2);
+    --popover-background: var(--rb-surface0);
+    --popover-border-colour: var(--rb-surface2);
+    --code-background: var(--rb-surface1);
+    --code-font-colour: var(--rb-rose-dark);
+    --input-highlight-colour: var(--rb-mauve);
+    --input-border-colour: var(--rb-mauve-dark);
+}
+
+/* Pane titles (Operations / Recipe / Input / Output) get the Rosebud
+   display font — short, decorative labels where Pacifico reads fine. */
+:root.rosebud #workspace-wrapper .title,
+:root #workspace-wrapper .title {
+    font-family: var(--rb-font-display);
+    font-weight: 400;
+    font-size: 18px;
+    letter-spacing: 0.01em;
+}

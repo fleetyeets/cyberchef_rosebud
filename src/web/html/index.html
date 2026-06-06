@@ -20,9 +20,11 @@
 -->
 <!-- htmlmin:ignore -->
 <!DOCTYPE html>
-<html lang="en" class="classic">
+<html lang="en" class="rosebud">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="theme-color" content="#fdf6ee">
         <title>CyberChef</title>
 
         <meta name="copyright" content="Crown Copyright 2016-<%= htmlWebpackPlugin.options.compileYear %>" />
@@ -36,7 +38,7 @@
 
             // Load theme before the preloader is shown
             try {
-                document.querySelector(":root").className = (JSON.parse(localStorage.getItem("options")) || {}).theme;
+                document.querySelector(":root").className = (JSON.parse(localStorage.getItem("options")) || {}).theme || "rosebud";
             } catch (err) {
                 // LocalStorage access is denied by security settings
             }
@@ -341,6 +343,33 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Mobile-only bottom navigation. Hidden on desktop via CSS;
+                 wired up by MobileWaiter. Switches which workspace pane is
+                 visible by setting body[data-mobile-pane]. -->
+            <nav id="mobile-nav" class="no-select" aria-label="CyberChef sections">
+                <button type="button" class="mobile-nav-btn" data-mobile-pane="operations" aria-label="Operations">
+                    <i class="material-icons" aria-hidden="true">category</i>
+                    <span>Operations</span>
+                </button>
+                <button type="button" class="mobile-nav-btn" data-mobile-pane="recipe" aria-label="Recipe">
+                    <i class="material-icons" aria-hidden="true">list_alt</i>
+                    <span>Recipe</span>
+                </button>
+                <button type="button" class="mobile-nav-btn" data-mobile-pane="input" aria-label="Input">
+                    <i class="material-icons" aria-hidden="true">input</i>
+                    <span>Input</span>
+                </button>
+                <button type="button" class="mobile-nav-btn" data-mobile-pane="output" aria-label="Output">
+                    <i class="material-icons" aria-hidden="true">wrap_text</i>
+                    <span>Output</span>
+                </button>
+            </nav>
+
+            <!-- Mobile-only floating Bake button. -->
+            <button type="button" id="mobile-bake" class="no-select" aria-label="Bake the recipe">
+                <i class="material-icons" aria-hidden="true">restaurant</i>
+            </button>
         </div>
 
         <div class="modal fade" id="save-modal" tabindex="-1" role="dialog">
@@ -442,6 +471,7 @@
                         <div class="form-group option-item">
                             <label for="theme" class="bmd-label-floating"> Theme (only supported in modern browsers)</label>
                             <select class="form-control" option="theme" id="theme">
+                                <option value="rosebud">Rosebud</option>
                                 <option value="classic">Classic</option>
                                 <option value="dark">Dark</option>
                                 <option value="geocities">GeoCities</option>

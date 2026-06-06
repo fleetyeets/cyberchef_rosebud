@@ -1,0 +1,270 @@
+/**
+ * Mobile interface
+ *
+ * CyberChef's desktop layout is a three-column Split.js arrangement
+ * (#operations | #recipe | #IO) that is unusable on a phone. On narrow
+ * viewports we collapse it into a single full-screen pane at a time,
+ * navigated by a bottom tab bar.
+ *
+ * Visibility is driven entirely by the `data-mobile-pane` attribute that
+ * MobileWaiter sets on <body>; this file just reacts to it. Split.js's
+ * inline width/height/float styles are overridden with !important.
+ *
+ * @license Apache-2.0
+ */
+
+/* The bottom nav and floating bake button only exist on mobile. */
+#mobile-nav,
+#mobile-bake {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    /* ── Bottom navigation bar ───────────────────────────────── */
+    #mobile-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: calc(56px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        z-index: 1500;
+        background-color: var(--title-background-colour);
+        border-top: 1px solid var(--primary-border-colour);
+        box-shadow: 0 -2px 8px rgba(74, 55, 40, 0.08);
+    }
+
+    .mobile-nav-btn {
+        flex: 1 1 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        border: none;
+        background: none;
+        color: var(--subtext-font-colour);
+        font-family: var(--primary-font-family);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 6px 2px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 0.15s, background-color 0.15s;
+    }
+
+    .mobile-nav-btn .material-icons {
+        font-size: 24px;
+    }
+
+    .mobile-nav-btn:active {
+        background-color: var(--secondary-border-colour);
+    }
+
+    .mobile-nav-btn.active {
+        color: var(--title-colour);
+    }
+
+    .mobile-nav-btn.active .material-icons {
+        color: var(--input-highlight-colour);
+    }
+
+    /* ── Floating Bake button ────────────────────────────────── */
+    #mobile-bake {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        right: 16px;
+        bottom: calc(56px + 16px + env(safe-area-inset-bottom, 0px));
+        width: 56px;
+        height: 56px;
+        border: none;
+        border-radius: 50%;
+        z-index: 1501;
+        background-color: var(--btn-success-bg-colour);
+        color: var(--btn-success-font-colour);
+        box-shadow: 0 4px 12px rgba(74, 55, 40, 0.25);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.1s, filter 0.15s;
+    }
+
+    #mobile-bake .material-icons {
+        font-size: 28px;
+    }
+
+    /* The Recipe pane already shows the full Bake/Step/Auto-bake controls bar,
+       so the floating button is redundant (and would overlap it) there. */
+    body[data-mobile-pane="recipe"] #mobile-bake {
+        display: none;
+    }
+
+    #mobile-bake:active {
+        transform: scale(0.92);
+        filter: brightness(0.93);
+    }
+
+    /* Pulse the bake button while the output is stale. */
+    body.mobile-output-stale #mobile-bake {
+        animation: mobile-bake-pulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes mobile-bake-pulse {
+        0%, 100% { box-shadow: 0 4px 12px rgba(74, 55, 40, 0.25); }
+        50%      { box-shadow: 0 4px 20px var(--input-highlight-colour); }
+    }
+
+
+    /* ── Banner: trim to a compact single row ────────────────── */
+    #banner {
+        font-size: 12px;
+    }
+    #banner .col,
+    #banner .col-md-6 {
+        padding: 2px 6px !important;
+    }
+    /* The marketing notice eats too much height on a phone. */
+    #notice-wrapper {
+        display: none !important;
+    }
+
+
+    /* ── Workspace: one full-screen pane at a time ───────────── */
+    #workspace-wrapper {
+        top: 30px;
+        bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+        height: auto;
+        overflow: hidden;
+    }
+
+    /* Hide Split.js drag gutters entirely. */
+    .gutter {
+        display: none !important;
+    }
+
+    /* Neutralise Split.js inline sizing for the three top-level columns. */
+    div#operations,
+    div#recipe,
+    div#IO {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        float: none !important;
+        display: none;
+    }
+
+    /* Show only the active top-level pane. Input & Output both live in #IO. */
+    body[data-mobile-pane="operations"] div#operations,
+    body[data-mobile-pane="recipe"]     div#recipe,
+    body[data-mobile-pane="input"]      div#IO,
+    body[data-mobile-pane="output"]     div#IO {
+        display: block;
+    }
+
+    /* Within #IO, stack input/output and show only the active one. */
+    div#IO #input,
+    div#IO #output {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        float: none !important;
+    }
+    body[data-mobile-pane="input"]  div#IO #output,
+    body[data-mobile-pane="output"] div#IO #input {
+        display: none !important;
+    }
+
+
+    /* ── Operations pane ─────────────────────────────────────── */
+    /* Give the search box and category list room to breathe and let the
+       list scroll independently under the sticky search box. */
+    #operations {
+        flex-direction: column;
+        overflow: hidden !important;
+    }
+    body[data-mobile-pane="operations"] div#operations {
+        display: flex !important;
+    }
+    #operations .title {
+        flex: 0 0 auto;
+    }
+    #search {
+        flex: 0 0 auto;
+    }
+    #categories,
+    #search-results {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Bigger touch targets for operations in both lists. */
+    .operation {
+        padding: 12px 10px;
+    }
+
+
+    /* ── Recipe pane ─────────────────────────────────────────── */
+    /* The recipe list scrolls; the bake controls stay pinned at the bottom
+       of the pane (above the nav bar). */
+    #recipe {
+        flex-direction: column;
+    }
+    body[data-mobile-pane="recipe"] div#recipe {
+        display: flex !important;
+    }
+    #recipe .title {
+        flex: 0 0 auto;
+    }
+    /* #rec-list is position:absolute on desktop (.list-area) and its `bottom`
+       is set inline by calcControlsHeight(); reset it into the flex flow. */
+    #rec-list {
+        flex: 1 1 auto;
+        position: static !important;
+        top: auto !important;
+        bottom: auto !important;
+        height: auto !important;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    #controls {
+        flex: 0 0 auto;
+        position: relative !important;
+        width: 100% !important;
+        bottom: auto !important;
+    }
+
+
+    /* ── Input / Output panes ────────────────────────────────── */
+    #input,
+    #output {
+        display: flex !important;
+        flex-direction: column;
+    }
+    #input-wrapper,
+    #output-wrapper {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    /* Don't let the editor get hidden behind the floating bake button. */
+    #input .cm-editor,
+    #output .cm-editor {
+        padding-bottom: 8px;
+    }
+}
+
+/* Very small / narrow phones: hide the nav labels, keep icons. */
+@media (max-width: 360px) {
+    .mobile-nav-btn span {
+        display: none;
+    }
+}

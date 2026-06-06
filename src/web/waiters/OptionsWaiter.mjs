@@ -188,7 +188,7 @@ class OptionsWaiter {
      */
     getPreferredColorScheme() {
         const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        return prefersDarkScheme ? "dark" : "classic";
+        return prefersDarkScheme ? "dark" : "rosebud";
     }
 
     /**
